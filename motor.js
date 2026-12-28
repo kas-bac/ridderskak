@@ -147,9 +147,11 @@ function rodScorer(st,d){ return st.traek().map(m=>{st.flyt(m);const v=-soeg(st,
 
 /* Styrke 1-12 (kommatal er ok). tilf = chance for helt tilfældigt træk, stoej = hvor upræcist den dømmer. */
 const TRIN=[
- [1,.60,350],[1,.45,260],[1,.30,190],[1,.18,130],[2,.14,120],[2,.08,85],
- [2,.04,55],[3,.03,45],[3,.01,25],[3,0,8],[4,0,4],[6,0,0]];
-function niveau(s){ s=Math.max(1,Math.min(12,s)); const i=Math.floor(s)-1,j=Math.min(11,i+1),r=s-1-i,a=TRIN[i],z=TRIN[j]; return {dybde:a[0],tilf:a[1]+(z[1]-a[1])*r,stoej:a[2]+(z[2]-a[2])*r}; }
+ [1,.18,130],[2,.14,120],[2,.08,85],[2,.05,65],[2,.03,45],[3,.03,45],
+ [3,.015,32],[3,.005,20],[3,0,8],[4,0,8],[4,0,0],[6,0,0]];
+// Under 1 bruges kun, når modstanderen skal være blidere efter nederlag på de første borge.
+function niveau(s){ s=Math.max(-2,Math.min(12,s)); if(s<1)return {dybde:1,tilf:TRIN[0][1]+(1-s)*.14,stoej:TRIN[0][2]+(1-s)*70};
+  const i=Math.floor(s)-1,j=Math.min(11,i+1),r=s-1-i,a=TRIN[i],z=TRIN[j]; return {dybde:a[0],tilf:a[1]+(z[1]-a[1])*r,stoej:a[2]+(z[2]-a[2])*r}; }
 function vaelgTraek(fen,styrke,gamle,ms,rnd){
   rnd=rnd||Math.random; const st=new Stilling(fen),L=st.traek(); if(!L.length)return 0;
   const n=niveau(styrke); stop=0;
