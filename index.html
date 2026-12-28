@@ -17,7 +17,7 @@
 </head>
 <body>
 <main id="kort" class="skaerm">
-  <header><h1><span>Ridderskak</span></h1><button id="lyd" class="rund"></button></header>
+  <header><h1><svg viewBox="0 0 60 66" aria-hidden="true"><path d="M4 5q26 7 52 0v24q0 25-26 34Q4 54 4 29z" fill="#3568b8" stroke="#2b2440" stroke-width="4"/><path d="M30 8q14 0 26-3v24q0 25-26 34z" fill="#1c1440" opacity=".28"/><path d="M9.500 11q20.500 4.500 41 0v18q0 20-20.500 28Q9.500 49 9.500 29z" fill="none" stroke="#f2b32c" stroke-width="3"/><g stroke="#2b2440" stroke-width="1.600" stroke-linejoin="round"><path d="M17 16l2 6 21 21-3 3-21-21-5-3zM43 16l-2 6-21 21 3 3 21-21 5-3z" fill="#eaf1fb"/><path d="M35 47l9-9 2 2-3.500 3.500 5 5-3 3-5-5L36 50zM25 47l-9-9-2 2 3.500 3.500-5 5 3 3 5-5L24 50z" fill="#f2b32c"/></g></svg><span>Ridderskak</span></h1><button id="lyd" class="rund"></button></header>
   <div id="land"></div>
   <nav>
     <button class="knap roed" id="tilOpgaver">Opgaver</button>
@@ -36,11 +36,14 @@
     <div id="spilknapper"></div>
   </aside>
 </main>
+<canvas id="fx" aria-hidden="true"></canvas>
 <dialog id="boks"></dialog>
 <script src="motor.js"></script>
 <script src="opgaver.js"></script>
 <script src="saet/liste.js"></script>
 <script src="grafik.js"></script>
+<script src="figurer.js"></script>
+<script src="fx.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

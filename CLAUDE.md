@@ -1,9 +1,12 @@
 # Ridderskak
 Skak-webapp til børn, på iPad. Ren HTML/CSS/JS uden byggetrin. Tekst er kort dansk, som en ny læser kan klare.
 
-- `motor.js` regler og modstander (`TRIN` styrer styrken for borg 1-12), `app.js` skærme, `grafik.js` landskaber, borge og lys på brikkerne, `opgaver.js` er genereret.
+- `motor.js` regler og modstander (`TRIN` styrer styrken for borg 1-12), `app.js` skærme, `grafik.js` borge, kortets mål og lys på brikkerne, `figurer.js` de 12 modstandere (humør: rolig, glad, taenker, ked, chok), `fx.js` partikler, `opgaver.js` er genereret.
 - Ingen træk-hjælp: vis ikke lovlige felter, fortryd, tip eller advarsler. Det er et bevidst valg.
 - Ingen persondata og ingen kald til andre servere.
+
+## Landskaber og brætter
+Seks temaer (eng, soe, skov, sne, ruin, ild) med to borge hver, se `LAND` i `grafik.js`. Billederne i `billeder/` er genererede: ret i `vaerktoej/lav-billeder.js` og kør `node vaerktoej/lav-billeder.js [navn ...]` (kræver Google Chrome). Borgenes pladser på kortet står i `LIG` og `HOEJ` i `grafik.js`. Flyttes de, så lav `kort-l` og `kort-h` igen. Nye filer skal med i `FILER` i `sw.js`.
 
 ## Tilføj et nyt skaksæt
 1. Kopiér `saet/klassisk.js` til `saet/<id>.js`. Sæt `id` (samme som filnavnet) og `navn`.

@@ -147,5 +147,100 @@ dialog .portraet{width:168px;height:168px;padding:14px}
   #modstander .brik{width:100%;height:100%}
 }
 @media (max-width:480px){.saetkort div{grid-template-columns:repeat(6,36px)}.saetkort .brik{width:36px;height:36px}h1 span{padding-right:40px}}
+
+/* ---------- Den levende verden ---------- */
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
+#kort{position:relative;background:linear-gradient(#2f86d0,#8fd0f0 40%,#4c9440 60%)}
+#land{position:absolute;inset:0;overflow:hidden}
+#land canvas,#bag canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#kort header{pointer-events:none}#kort header button{pointer-events:auto}
+#kort nav{margin-top:auto}
+.verden{position:absolute;max-width:none}
+#bag img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+h1{display:flex;align-items:center;filter:drop-shadow(0 6px 6px #1a0f0566)}
+h1 svg{width:72px;height:80px;flex:none;position:relative;z-index:1;margin:-6px -30px -8px -2px}
+h1 span{margin:0;padding:8px 48px 11px 40px}
+.ik{width:28px;height:28px;flex:none;fill:none;stroke:#2b2440;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.knap{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:10px 20px}
+.borg{position:absolute;width:0;height:0;padding:0;border:0;background:none;transform:scale(var(--s));transform-origin:0 0;touch-action:manipulation}
+.borg:focus-visible{outline:none}.borg:focus-visible .slot{outline:4px solid #fff;outline-offset:-6px;border-radius:18px}
+.borg.laast{opacity:1}
+.slot{position:absolute;left:-70px;top:-132px;width:140px;height:152px;transition:transform .15s;transform-origin:50% 88%}
+.borg:active .slot{transform:scale(.94)}
+.nr{position:absolute;left:-17px;top:1px;width:34px;height:38px}
+.nr svg{width:100%;height:100%;display:block}
+.nr b{position:absolute;inset:0 0 5px;display:grid;place-items:center;color:#fff;font-size:18px;font-weight:900;text-shadow:0 1px 0 #0007}
+.flagstang{position:absolute;width:34px;height:26px;margin:-23px 0 0 -3px;pointer-events:none}
+.flagstang svg{display:block;width:100%;height:100%;overflow:visible}
+.borg.ny .flagstang{animation:rejs .9s .4s cubic-bezier(.2,1.5,.5,1) backwards}
+@keyframes rejs{from{transform:translateY(34px) scale(.3)}}
+.borg .ring{position:absolute;left:-72px;top:-18px;width:144px;height:44px;border-radius:50%;background:radial-gradient(closest-side,#fff7c0,#ffd93c 55%,#ffd93c00);animation:puls 1.5s ease-in-out infinite;transform-origin:50% 50%}
+.medalje{position:absolute;left:-35px;width:70px;height:70px;margin-top:-74px;border-radius:50%;overflow:hidden;border:4px solid #f2b32c;box-shadow:0 0 0 3px #2b2440,0 6px 10px #0006;background:radial-gradient(circle at 50% 30%,#fffbe8,#8fd0f0)}
+.medalje svg{width:100%;height:112%;display:block}
+.figur{display:block;width:100%;height:100%}
+.blink{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:blink 4.6s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(0)}95%,97%{transform:scaleY(1)}}
+.fig .figur,.banner .figur{animation:aand 3.4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes aand{50%{transform:scale(1.015,1.03)}}
+.fig[data-h=glad] .figur,.banner .figur{animation:jubel .5s ease-in-out 3}
+@keyframes jubel{50%{transform:translateY(-9px) rotate(-2.500deg)}}
+.fig[data-h=chok] .figur{animation:ryst .12s linear 5}
+@keyframes ryst{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.baand{display:flex;justify-content:center;filter:drop-shadow(0 4px 3px #1a0f0555)}
+.baand span{display:block;padding:5px 34px 8px;color:#fff;font-weight:900;text-shadow:0 2px 0 #7c1a20;background:linear-gradient(#ffd35c,#ffd35c) 0 4px/100% 2px no-repeat,linear-gradient(#ffd35c,#ffd35c) 0 calc(100% - 4px)/100% 2px no-repeat,linear-gradient(#e85a4a,#b82a30);clip-path:polygon(0 0,100% 0,calc(100% - 15px) 50%,100% 100%,0 100%,15px 50%)}
+/* Bræt */
+#braet{--b:min(calc(100dvh - 104px),calc(100vw - 384px));margin:4.500%;border-radius:0;background:none;box-shadow:none;margin:calc(var(--b)*.05)}
+#braet::before{display:none}
+.plade{position:absolute;inset:-4.250%;width:108.500%;height:108.500%;filter:drop-shadow(0 18px 16px #0a051099)}
+.felt,.felt.ly{background:none}
+.felt i{font-size:clamp(11px,calc(var(--b)*.02),16px);color:#fff3d0;text-shadow:0 1px 2px #000,0 0 3px #000}
+.felt .r{left:calc(var(--b)*-.0285);top:calc(50% - .5em);width:calc(var(--b)*.02);text-align:center}
+.felt .k{right:calc(50% - .3em);bottom:calc(var(--b)*-.0315)}
+.felt.sidst::after{background:radial-gradient(circle,#ffe55c66,#ffc92eb5)}
+.b{filter:none}
+.b .brik{position:relative}
+.b.hop .brik{animation:hop2 .3s ease-out}
+@keyframes hop2{45%{transform:translateY(-17%) scale(1.12)}}
+.b.slaaet{z-index:1;animation:vaek .5s ease-in forwards}
+@keyframes vaek{30%{transform:rotate(-14deg) scale(1.05);opacity:1}100%{transform:translateY(46%) rotate(88deg) scale(.45);opacity:0}}
+.b.skakket::before{content:"";position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(closest-side,#ff2e1ecc 35%,#ff2e1e00);animation:puls 1s ease-in-out infinite}
+.felt.valgt::after{background:radial-gradient(circle,#fff6b8cc,#ffd93c55);box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #e2453a}
+/* Panel */
+#spil aside{gap:0}
+#modstander,#spil #modstander{display:block;text-shadow:none;font-size:27px}
+.fig{width:min(100%,270px);margin:0 auto -6px;filter:drop-shadow(0 10px 10px #0a051088)}
+.fig .figur{height:auto}
+#modstander .baand{position:relative;z-index:2;margin:0 0 -8px}
+.besked{position:relative;z-index:1;padding-top:20px;margin-bottom:16px}
+#skjolde{margin-bottom:12px}#skjolde:empty{margin:0}
+#taget{min-height:0}#taget:not(:empty){margin-bottom:14px}
+.duel{display:flex;justify-content:center;gap:22px;margin-bottom:22px}
+#modstander .duel .ramme{width:112px;height:112px;padding:10px;opacity:.65;transform:scale(.86);transition:.25s}
+#modstander .duel .ramme.tur{opacity:1;transform:scale(1.06);box-shadow:0 0 0 3px var(--blaek),0 0 26px 8px #ffe36bcc}
+/* Vinduer */
+.banner{position:relative;height:250px;margin:-24px -24px 0;border-radius:16px 16px 0 0;overflow:hidden;border-bottom:4px solid var(--blaek)}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% 40%}
+.banner .figur{position:absolute;left:50%;bottom:-4px;width:230px;height:240px;margin-left:-115px}
+dialog h2.baand{margin:-22px 0 12px;font-size:32px;position:relative}
+dialog .portraet{position:relative;width:210px;height:210px;padding:0;margin:0 auto}
+dialog .portraet .figur{position:relative}
+.sejr::before{content:"";position:absolute;inset:-46px;border-radius:50%;background:repeating-conic-gradient(#ffd93c99 0 12deg,#ffd93c00 12deg 24deg);-webkit-mask:radial-gradient(closest-side,#000 40%,#0000);mask:radial-gradient(closest-side,#000 40%,#0000);animation:drej 16s linear infinite}
+@keyframes drej{to{transform:rotate(1turn)}}
+dialog .portraet+h2.baand{margin-top:-10px}
+dialog{max-width:min(94vw,600px)}
+.vaelg{width:136px;height:136px}
+.s1{top:9%}.s2{top:2%}
+@media (orientation:landscape) and (max-height:700px){.fig{width:170px}.banner{height:180px}.banner .figur{height:176px}}
+@media (orientation:portrait){
+  #braet{--b:min(calc(100vw - 88px),calc(100dvh - 380px))}
+  #spil{gap:4px}
+  #spil aside{display:grid;grid-template-columns:190px 1fr;column-gap:18px;align-items:start;padding:0 14px}
+  #spil #modstander{grid-row:1/5;font-size:22px}
+  #modstander .baand{margin:0}#modstander .baand span{padding:4px 24px 7px}
+  .besked{padding-top:14px;margin:8px 0 14px}
+  #modstander .duel{gap:4px;margin:18px 0}#modstander .duel .ramme{width:88px;height:88px}
+}
+@media (max-width:560px){#spil aside{grid-template-columns:110px 1fr;column-gap:10px;padding:0}#modstander .duel .ramme{width:52px;height:52px;padding:4px}.knap{padding:8px 12px;font-size:17px;min-height:50px}#status{font-size:19px}#modstander .baand span{padding:3px 16px 5px;font-size:15px}#kort nav{gap:9px}h1 svg{width:54px;height:60px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.flyver{display:none}.s1{left:20%}.s2{left:62%}.s3{left:80%}}
 @media (orientation:landscape){#modstander{flex-direction:column;align-items:flex-start;gap:8px}#modstander .ramme{width:128px;height:128px}}
+@media (prefers-reduced-motion:reduce){.blink{transform:scaleY(0)}}
