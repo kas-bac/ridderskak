@@ -1,14 +1,14 @@
 # Ridderskak
 Skak-webapp til børn, på iPad. Ren HTML/CSS/JS uden byggetrin. Tekst er kort dansk, som en ny læser kan klare.
 
-- `motor.js` regler og modstander (`TRIN` styrer styrken for borg 1-12), `app.js` skærme, `opgaver.js` er genereret.
+- `motor.js` regler og modstander (`TRIN` styrer styrken for borg 1-12), `app.js` skærme, `grafik.js` landskaber, borge og lys på brikkerne, `opgaver.js` er genereret.
 - Ingen træk-hjælp: vis ikke lovlige felter, fortryd, tip eller advarsler. Det er et bevidst valg.
 - Ingen persondata og ingen kald til andre servere.
 
 ## Tilføj et nyt skaksæt
 1. Kopiér `saet/klassisk.js` til `saet/<id>.js`. Sæt `id` (samme som filnavnet) og `navn`.
 2. `farver.w`/`farver.b`: `f` fyld, `s` streg, `a` pynt.
-3. Tegn `p r n b q k` som SVG-indhold i 100 x 100. Former får fyld og streg automatisk, `class="a"` bruger pyntefarven, `class="l"` er kun streg. Skal hvid og sort have forskellige former, så brug `brikker: { w: {...}, b: {...} }` som i `saet/eventyr.js`.
+3. Tegn `p r n b q k` som SVG-indhold i 100 x 100. Former får fyld, streg og bløde farveovergange automatisk. `class="a"` bruger pyntefarven, `class="l"` er kun streg, `class="lys"` er et lyst glimt og `class="skyg"` en skygge. Andre farver skrives som `fill="#rrggbb"`. `lys: 'vandret'` på sættet giver drejet træ. Skal hvid og sort have forskellige former, så brug `brikker: { w: {...}, b: {...} }` som i `saet/eventyr.js`.
 4. Skriv id'et i `saet/liste.js`. Så kommer sættet selv med i valget og offline.
 5. Kør `node vaerktoej/test.js`, og se sættet på begge feltfarver i lille størrelse. Typerne skal kunne kendes fra hinanden, og hvid fra sort.
 

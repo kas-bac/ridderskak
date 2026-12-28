@@ -13,10 +13,10 @@ const gem=()=>{try{localStorage.setItem('ridderskak',JSON.stringify(D));}catch(e
 
 /* ---------- Brikker, lyd ---------- */
 const saet=id=>SAET.find(s=>s.id===(id||D.saet))||SAET[0];
-function tegn(t,f,id,egen){ // t: 'p'..., f: 'w'/'b'
-  const s=saet(id),c={...s.farver[f],...egen},b=(s.brikker.w?s.brikker[f]:s.brikker)[t];
-  return `<svg class="brik" viewBox="0 0 100 100" style="--f:${c.f};--s:${c.s};--a:${c.a}" aria-hidden="true">${b}</svg>`;
+function tegnInd(t,f,id,egen){ // t: 'p'..., f: 'w'/'b'
+  const s=saet(id); return Grafik.brik((s.brikker.w?s.brikker[f]:s.brikker)[t],{...s.farver[f],...egen},s.lys,t==='p'?.88:1);
 }
+const tegn=(...a)=>`<svg class="brik" viewBox="0 0 100 100" aria-hidden="true">${tegnInd(...a)}</svg>`;
 let ac;
 function tone(...n){ if(!D.lyd)return; try{ ac=ac||new (self.AudioContext||self.webkitAudioContext)(); ac.resume(); n.forEach(([hz,ved,l])=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+ved;o.type='triangle';o.frequency.value=hz;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+l);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+l);}); }catch(e){} }
 const LYD={flyt:()=>tone([260,0,.09]),slag:()=>tone([180,0,.12],[120,.05,.14]),skak:()=>tone([520,0,.12],[660,.1,.18]),nej:()=>tone([150,0,.12]),vind:()=>tone([523,0,.2],[659,.15,.2],[784,.3,.2],[1047,.45,.5]),tab:()=>tone([330,0,.25],[262,.22,.4])};
@@ -24,25 +24,15 @@ function laes(t){ if(!('speechSynthesis' in self))return; speechSynthesis.cancel
 
 /* ---------- Modstandere og kort ---------- */
 const MOD=[['Pip','b','p'],['Ulf','w','p'],['Gnist','b','n','#c96a2b'],['Rap','w','n','#c9a27a'],['Mos','b','b'],['Ask','w','b'],['Luna','w','q'],['Kong Bo','w','k'],['Torn','b','n','#7b4a94'],['Storm','w','n','#6f8fb0'],['Ilda','b','q','#c8372d'],['Dragekongen','b','k','#7a1f2b']]
- .map(([navn,f,t,farve])=>({navn,svg:()=>tegn(t,f,'eventyr',farve?{f:farve}:{})}));
-const STED=[[95,520],[235,560],[375,505],[500,570],[640,520],[785,560],[900,455],[770,375],[620,390],[465,345],[330,265],[560,175]];
+ .map(([navn,f,t,farve])=>({navn,ind:()=>tegnInd(t,f,'eventyr',farve?{f:farve}:{}),svg:()=>tegn(t,f,'eventyr',farve?{f:farve}:{})}));
 function vis(id){ for(const s of ['kort','spil'])$('#'+s).hidden=s!==id; }
 function kort(){
   parti=null; tur++; vis('kort'); $('#lyd').innerHTML=D.lyd?IK.lyd:IK.stum; $('#lyd').setAttribute('aria-label',D.lyd?'Slå lyd fra':'Slå lyd til');
-  let vej='M'+STED[0]; for(let i=1;i<STED.length;i++){const [a,b]=STED[i-1],[c,d]=STED[i];vej+=i===6?` C${a+90} ${b} ${c+50} ${d+70} ${c} ${d}`:i===11?` C${a-10} ${b-90} ${c-130} ${d+20} ${c} ${d}`:` C${(a+c)/2} ${b} ${(a+c)/2} ${d} ${c} ${d}`;}
-  let s=`<svg viewBox="0 0 1000 650" role="group" aria-label="Kort over borge">
-  <circle cx="860" cy="95" r="46" fill="#f9d976"/>
-  <path d="M330 300L560 60L800 300Z" fill="#8d93a8"/><path d="M560 60L498 125L530 118L556 142L590 116L625 128Z" fill="#fff"/><path d="M130 320L300 130L480 320Z" fill="#a3a9bb"/><path d="M300 130L262 172L292 166L318 180L340 172Z" fill="#fff"/>
-  <path d="M-1200 330H0Q190 210 430 290T1000 260H2200V1600H-1200Z" fill="#a9cc83"/><path d="M-1200 430H0Q260 340 540 425T1000 400H2200V1600H-1200Z" fill="#8dbb6c"/><path d="M-1200 545H0Q300 455 600 505T1000 500H2200V1600H-1200Z" fill="#6da05a"/>
-  <g fill="#3f6f45">${[[60,400],[110,380],[190,420],[930,330],[965,350],[880,345],[40,600],[700,610],[720,450],[250,370],[860,620],[560,470]].map(([x,y])=>`<path d="M${x} ${y-48}l19 34h-9l14 22h-48l14-22h-9z"/>`).join('')}</g>
-  <path d="${vej}" fill="none" stroke="#c9a868" stroke-width="22" stroke-linecap="round"/><path d="${vej}" fill="none" stroke="#f0d9a0" stroke-width="15" stroke-linecap="round"/>`;
-  STED.forEach(([x,y],i)=>{ const n=i+1,l=n>D.aaben,v=D.vundet.includes(n),nu=n===D.aaben&&!v,st=n===12?1.45:1,f=l?'#b9b7ad':v?'#fbf0d6':'#f0b429';
-    s+=`<g class="borg${l?' laast':''}${nu?' nu':''}" data-n="${n}" ${l?'':'tabindex="0"'} role="button" aria-disabled="${l}" aria-label="Borg ${n}, ${MOD[i].navn}${l?', låst':v?', vundet':''}" transform="translate(${x} ${y}) scale(${st})">
-    <circle r="48" cy="-14" fill="transparent"/>${nu?'<ellipse class="ring" cy="12" rx="50" ry="17" fill="#fff" opacity=".75"/>':''}
-    <g fill="${f}" stroke="#2b2a3a" stroke-width="3.5" stroke-linejoin="round"><path d="M-36 14V-34h8v7h7v-7h8v14h26v-14h8v7h7v-7h8V14z"/><path d="M-9 14V2a9 9 0 0 1 18 0v12z" fill="#7a5230"/></g>
-    ${v?'<path d="M-24-34V-66l22 9-22 9" fill="#c8372d" stroke="#2b2a3a" stroke-width="3" stroke-linejoin="round"/>':''}
-    <circle cy="28" r="16" fill="${l?'#8a887f':'#c8372d'}" stroke="#2b2a3a" stroke-width="3"/><text y="35.5">${n}</text></g>`; });
-  $('#land').innerHTML=s+'</svg>';
+  const borge=MOD.map((m,i)=>([x,y])=>{ const n=i+1,l=n>D.aaben,v=D.vundet.includes(n),nu=n===D.aaben&&!v,b=Grafik.borg(n,l,v),st=n===12?1.05:.98;
+    return `<g class="borg${l?' laast':''}${nu?' nu':''}" data-n="${n}" ${l?'':'tabindex="0"'} role="button" aria-disabled="${l}" aria-label="Borg ${n}, ${m.navn}${l?', låst':v?', vundet':''}" transform="translate(${x} ${y}) scale(${st})"><rect x="-50" y="-82" width="100" height="116" fill="transparent"/>
+    ${nu?'<ellipse class="ring" cy="3" rx="60" ry="19" fill="#ffe36b" opacity=".85"/>':''}${b.ind}${Grafik.skilt(n,l,16)}
+    ${nu?`<g class="medalje"><g transform="translate(0 ${b.top-34})"><path d="M-8 25L0 38 8 25z" fill="#f2b32c" stroke="#2b2440" stroke-width="2"/><circle r="28" fill="#fff6dc" stroke="#2b2440" stroke-width="6"/><circle r="28" fill="none" stroke="#f2b32c" stroke-width="3.500"/><g transform="translate(-22 -24) scale(.44)">${m.ind()}</g></g></g>`:''}</g>`; });
+  $('#land').innerHTML=Grafik.kort(matchMedia('(orientation:portrait)').matches,borge)+`<div class="sky s1">${Grafik.SKY}</div><div class="sky s2">${Grafik.SKY}</div><div class="sky s3">${Grafik.SKY}</div><div class="flyver">${Grafik.DRAGE}</div>`;
   $('#land').querySelectorAll('.borg').forEach(b=>{const g=()=>{const n=+b.dataset.n;n>D.aaben?LYD.nej():moed(n);};b.onclick=g;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g();}};});
   $('#fortsaet')?.remove();
   if(D.parti){const k=el('button','knap guld','Spil videre');k.id='fortsaet';k.onclick=genoptag;$('#kort nav').prepend(k);}
@@ -54,7 +44,7 @@ function boks(html,knapper,luk=true){ const d=$('#boks'); d.innerHTML=html; maaL
 $('#boks').addEventListener('cancel',e=>{if(!maaLukke)e.preventDefault();});
 $('#boks').addEventListener('click',e=>{if(maaLukke&&e.target===$('#boks'))$('#boks').close();});
 function moed(n){
-  const m=MOD[n-1],d=boks(`<div class="portraet">${m.svg()}</div><h2>${m.navn}</h2><p>Hvem vil du være?</p>`,[
+  const m=MOD[n-1],d=boks(`<div class="portraet ramme">${m.svg()}</div><h2>${m.navn}</h2><p>Hvem vil du være?</p>`,[
     [tegn('k','w'),()=>start({slags:'borg',n,farve:0}),'vaelg'],[tegn('k','b'),()=>start({slags:'borg',n,farve:8}),'vaelg']]);
   const b=d.querySelectorAll('.vaelg'); b[0].setAttribute('aria-label','Hvid'); b[1].setAttribute('aria-label','Sort');
 }
@@ -68,10 +58,14 @@ function vaelgSaet(){
 /* ---------- Bræt ---------- */
 let parti=null,st=null,vend=false,dele={},valgt=-1,tur=0,laast=false,sidst=0;
 const pos=s=>{let r=s>>4,k=s&7;if(vend){r=7-r;k=7-k;}return [k*12.5+'%',r*12.5+'%'];};
+let bagNu='';
+function baggrund(t){if(bagNu!==t)$('#bag').innerHTML=Grafik.scene(bagNu=t);$('#spil').dataset.tema=t;}
 function felter(){
   const b=$('#braet'); b.innerHTML=''; dele={};
   for(let r=0;r<8;r++)for(let k=0;k<8;k++){const s=r*16+k,f=el('div','felt'+((r+k)%2?'':' ly'));f.dataset.s=s;[f.style.left,f.style.top]=pos(s);if(k===(vend?7:0))f.append(el('i','r',8-r));if(r===(vend?0:7))f.append(el('i','k','abcdefgh'[k]));b.append(f);}
+  b.insertAdjacentHTML('beforeend',AARER+'<u></u><u></u><u></u><u></u>');
 }
+const AARER='<svg class="aarer" viewBox="0 0 800 800" aria-hidden="true">'+Array.from({length:64},(_,i)=>{const r=Math.floor(i/8)*100,k=i%8*100,o=(i*37)%23;return `<path d="M${k+4} ${r+16+o}q30 ${8-o%9} 50 0t42 2M${k+3} ${r+44+o/2}q26 ${-6-o%5} 52 2t42-3M${k+8} ${r+70+o/3}q30 7 48 0t38 3"/>`;}).join('')+'</svg>';
 function brikEl(s,p){const e=el('div','b',tegn(TEGN[p&7],p&8?'b':'w'));e.dataset.p=p;[e.style.left,e.style.top]=pos(s);if(parti.slags==='to'&&D.overfor&&p&8)e.classList.add('vendt');$('#braet').append(e);return e;}
 function ajour(){ // Få brættet til at passe med stillingen
   for(const s in dele)if(+dele[s].dataset.p!==st.b[s]){dele[s].remove();delete dele[s];}
@@ -86,7 +80,7 @@ function tagne(){ const t=$('#taget'); t.innerHTML=''; if(parti.slags==='opg')re
 function mere(){ let v=0; for(let s=0;s<120;s++)if(!(s&0x88)&&st.b[s])v+=VAERDI[st.b[s]&7]*(st.b[s]&8?-1:1); return v; }
 
 let ned=null;
-const feltVed=e=>{const r=$('#braet').getBoundingClientRect(),b=8,x=Math.floor((e.clientX-r.left-b)/(r.width-2*b)*8),y=Math.floor((e.clientY-r.top-b)/(r.height-2*b)*8);if(x<0||y<0||x>7||y>7)return -1;return vend?(7-y)*16+7-x:y*16+x;};
+const feltVed=e=>{const r=$('#braet').getBoundingClientRect(),b=$('#braet').clientLeft,x=Math.floor((e.clientX-r.left-b)/(r.width-2*b)*8),y=Math.floor((e.clientY-r.top-b)/(r.height-2*b)*8);if(x<0||y<0||x>7||y>7)return -1;return vend?(7-y)*16+7-x:y*16+x;};
 const minTur=()=>parti&&!laast&&(parti.slags==='to'||st.tur===(parti.farve||0));
 $('#braet').addEventListener('pointerdown',e=>{
   if(!e.isPrimary||!minTur())return; const s=feltVed(e);if(s<0)return; const p=st.b[s];
@@ -106,6 +100,7 @@ function proev(a,z){
 function spilTraek(m){ // Flyt på brættet og i stillingen
   const slag=st.b[til(m)]||Skak.flag(m)===1; st.flyt(m); parti.traek.push(m); parti.noegler.push(st.noegle()); sidst=m; valgt=-1;
   flytEl(fra(m),til(m)); if(Skak.flag(m)===2){const z=til(m);z>fra(m)?flytEl(z+1,z-1):flytEl(z-2,z+1);} ajour();
+  if(slag){const p=el('div','puf');[p.style.left,p.style.top]=pos(til(m));$('#braet').append(p);setTimeout(()=>p.remove(),600);}
   st.iSkak()?LYD.skak():slag?LYD.slag():LYD.flyt();
 }
 function udfoer(m){ if(parti.slags==='opg')return opgTraek(m); spilTraek(m); videre(); }
@@ -116,8 +111,8 @@ function slut(){ if(!st.traek().length)return st.iSkak()?'mat':'pat'; if(st.halv
 function start(p,gamle){
   tur++; parti={...p,traek:[],noegler:[]}; st=new Stilling(); parti.noegler.push(st.noegle()); sidst=0;valgt=-1;laast=false;vend=p.farve===8;
   (gamle||[]).forEach(m=>{st.flyt(m);parti.traek.push(m);parti.noegler.push(st.noegle());sidst=m;});
-  vis('spil'); $('#skjolde').innerHTML=''; tegnAlt();
-  $('#modstander').innerHTML=p.slags==='borg'?MOD[p.n-1].svg()+MOD[p.n-1].navn:'To spillere';
+  vis('spil'); baggrund(p.slags==='to'||p.n<5?'dag':p.n<9?'aften':'ild'); $('#skjolde').innerHTML=''; tegnAlt();
+  $('#modstander').innerHTML=p.slags==='borg'?`<span class="ramme">${MOD[p.n-1].svg()}</span>`+MOD[p.n-1].navn:'To spillere';
   knapper(p.slags==='borg'?[['Kort',kort],['Giv op',()=>boks('<h2>Giv op?</h2>',[['Nej'],['Ja',()=>faerdig('opgivet'),'knap roed']])]]
     :[['Kort',kort],['Vend sort',()=>{D.overfor=!D.overfor;gem();tegnAlt();}],['Nyt spil',()=>boks('<h2>Nyt spil?</h2>',[['Nej'],['Ja',()=>start({slags:'to'}),'knap roed']])]]);
   videre();
@@ -153,7 +148,7 @@ function faerdig(s){
     if(!uaf&&n===D.aaben&&++D.tabt>=2){D.tabt=0;D.mildere=Math.min(3,D.mildere+1);} // To nederlag: blidere modstander
     LYD.tab(); h=uaf?'Uafgjort':m.navn+' vandt'; p=uaf?'Det var tæt!':'Prøv igen. Du kan godt!'; k=[['Kort',kort],[...igen,'knap roed']];
   }
-  gem(); sig(h); setTimeout(()=>boks(`<div class="portraet">${m.svg()}</div><h2>${h}</h2><p>${p}</p>`,k,false),1000);
+  gem(); sig(h); setTimeout(()=>boks(`<div class="portraet ramme">${m.svg()}</div><h2>${h}</h2><p>${p}</p>`,k,false),1000);
 }
 function konfetti(){ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return; const f=['#c8372d','#f0b429','#3a62a8','#fff','#4e8350'];for(let i=0;i<60;i++){const e=el('div','konfetti');e.style.cssText=`left:${Math.random()*100}vw;background:${f[i%5]};animation-delay:${Math.random()*.9}s`;document.body.append(e);setTimeout(()=>e.remove(),3700);} }
 
@@ -161,7 +156,7 @@ function konfetti(){ if(matchMedia('(prefers-reduced-motion:reduce)').matches)re
 function opgave(){
   tur++; const T=OPGAVER[D.otrin],i=D.onr[D.otrin]%T.length,o=T[i];
   parti={slags:'opg',o,farve:0,fejl:false,trin:o.n,traek:[],noegler:[]}; st=new Stilling(o.fen); sidst=0;valgt=-1;laast=false;vend=false;
-  vis('spil'); tegnAlt(); $('#modstander').textContent='Opgaver, trin '+(D.otrin+1); skjolde();
+  vis('spil'); baggrund(['dag','dag','aften','aften','ild'][D.otrin]); tegnAlt(); $('#modstander').textContent='Opgaver, trin '+(D.otrin+1); skjolde();
   knapper([['Kort',kort],['Ny opgave',()=>{D.onr[D.otrin]++;gem();opgave();}]]);
   sig(o.n?`Du er hvid. Mat i ${o.n} træk.`:'Du er hvid. Vind en brik.');
 }
@@ -189,6 +184,7 @@ function loest(t){
 $('#lyd').onclick=()=>{D.lyd=!D.lyd;gem();kort();LYD.flyt();};
 $('#laes').innerHTML=IK.lyd; $('#laes').onclick=()=>laes($('#status').textContent);
 $('#tilOpgaver').onclick=opgave; $('#tilTo').onclick=()=>D.parti&&D.parti.slags==='to'?genoptag():start({slags:'to'}); $('#tilSaet').onclick=vaelgSaet;
+matchMedia('(orientation:portrait)').addEventListener('change',()=>{if(!$('#kort').hidden&&SAET.length)kort();});
 document.addEventListener('gesturestart',e=>e.preventDefault());
 Promise.all(SAET_FILER.map(f=>new Promise(r=>{const s=el('script');s.src='saet/'+f+'.js';s.onload=s.onerror=r;document.head.append(s);}))).then(()=>{SAET.sort((a,b)=>SAET_FILER.indexOf(a.id)-SAET_FILER.indexOf(b.id));kort();});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
