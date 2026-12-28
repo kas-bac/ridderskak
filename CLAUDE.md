@@ -1,0 +1,20 @@
+# Ridderskak
+Skak-webapp til børn, på iPad. Ren HTML/CSS/JS uden byggetrin. Tekst er kort dansk, som en ny læser kan klare.
+
+- `motor.js` regler og modstander (`TRIN` styrer styrken for borg 1-12), `app.js` skærme, `opgaver.js` er genereret.
+- Ingen træk-hjælp: vis ikke lovlige felter, fortryd, tip eller advarsler. Det er et bevidst valg.
+- Ingen persondata og ingen kald til andre servere.
+
+## Tilføj et nyt skaksæt
+1. Kopiér `saet/klassisk.js` til `saet/<id>.js`. Sæt `id` (samme som filnavnet) og `navn`.
+2. `farver.w`/`farver.b`: `f` fyld, `s` streg, `a` pynt.
+3. Tegn `p r n b q k` som SVG-indhold i 100 x 100. Former får fyld og streg automatisk, `class="a"` bruger pyntefarven, `class="l"` er kun streg. Skal hvid og sort have forskellige former, så brug `brikker: { w: {...}, b: {...} }` som i `saet/eventyr.js`.
+4. Skriv id'et i `saet/liste.js`. Så kommer sættet selv med i valget og offline.
+5. Kør `node vaerktoej/test.js`, og se sættet på begge feltfarver i lille størrelse. Typerne skal kunne kendes fra hinanden, og hvid fra sort.
+
+## Test
+- `node vaerktoej/test.js` regler, opgaver, skaksæt (sekunder)
+- `node vaerktoej/styrke.js` niveauer mod hinanden (kun når `motor.js` er ændret)
+
+## Udgivelse
+Ligger på GitHub Pages fra grenen `main`: https://kas-bac.github.io/ridderskak/. Projektet er offentligt, så skriv aldrig navne, alder eller andre personlige oplysninger i filer eller commits. iPad'en henter selv nye udgaver, næste gang spillet åbnes med net.

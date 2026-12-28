@@ -1,0 +1,75 @@
+:root{--blaek:#2b2a3a;--perg:#fbf0d6;--roed:#c8372d;--guld:#f0b429;--himmel:#bfe3e6;--lys:#f4e3bd;--moerk:#c2986a;--eng:#4e8350}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{font:600 20px/1.3 ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",system-ui,sans-serif;color:var(--blaek);background:var(--himmel);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid #3a62a8;outline-offset:3px}
+.skaerm{height:100dvh;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.knap{min-height:60px;padding:10px 24px;border:3px solid var(--blaek);border-bottom-width:7px;border-radius:16px;background:var(--perg);font-weight:800;white-space:nowrap}
+.knap:active{transform:translateY(4px);border-bottom-width:3px;margin-bottom:4px}
+.roed{background:var(--roed);color:#fff}
+.guld{background:var(--guld)}
+.rund{flex:none;width:56px;height:56px;padding:12px;border:3px solid var(--blaek);border-radius:50%;background:var(--perg)}
+.rund svg{display:block;width:100%;height:100%}
+.brik{display:block;width:100%;height:100%;overflow:visible;fill:var(--f);stroke:var(--s);stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round}
+.brik .a{fill:var(--a)}
+.brik .l{fill:none}
+#kort{display:flex;flex-direction:column;gap:10px}
+#kort header{display:flex;justify-content:space-between;align-items:center}
+h1{margin:0;font-size:clamp(34px,5vw,52px);font-weight:900;letter-spacing:-.02em}
+#land{flex:1;min-height:0;position:relative}
+#land>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#kort{overflow:hidden}
+#kort header,#kort nav{position:relative;z-index:1}
+#kort nav{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.borg{cursor:pointer}
+.borg.laast{cursor:default}
+.borg text{font-weight:900;font-size:21px;text-anchor:middle;fill:#fff}
+.borg.nu .ring{animation:puls 1.5s ease-in-out infinite}
+@keyframes puls{50%{transform:scale(1.13)}}
+.borg .ring{transform-box:fill-box;transform-origin:center}
+#spil{display:grid;grid-template-columns:auto minmax(230px,330px);justify-content:center;align-items:center;gap:26px;background:linear-gradient(var(--himmel) 0 62%,var(--eng) 62%)}
+#braet{--b:min(calc(100dvh - 44px),calc(100vw - 300px));position:relative;width:var(--b);height:var(--b);border:8px solid var(--blaek);border-radius:12px;touch-action:none;background:var(--moerk)}
+.felt{position:absolute;width:12.5%;height:12.5%}
+.felt.ly{background:var(--lys)}
+.felt.sidst::after,.felt.valgt::after{content:"";position:absolute;inset:0;background:#f0b42988}
+.felt.valgt::after{background:none;box-shadow:inset 0 0 0 5px var(--roed)}
+.felt i{position:absolute;font:700 12px/1 system-ui;opacity:.65}
+.felt .r{left:4px;top:4px}.felt .k{right:4px;bottom:4px}
+.b{position:absolute;width:12.5%;height:12.5%;padding:.5%;transition:left .26s ease-out,top .26s ease-out;pointer-events:none;z-index:2}
+.b.traek{transition:none;z-index:5;scale:1.25}
+.b.vendt .brik{rotate:180deg}
+.b.nej{animation:nej .3s}
+@keyframes nej{25%{translate:-7px}75%{translate:7px}}
+#spil aside{display:flex;flex-direction:column;gap:14px}
+#modstander{display:flex;align-items:center;gap:12px;font-size:28px;font-weight:900}
+#modstander .brik{width:92px;height:92px;flex:none}
+.besked{display:flex;align-items:center;gap:12px;background:var(--perg);border:3px solid var(--blaek);border-radius:16px;padding:12px 14px;min-height:88px}
+#status{flex:1;margin:0;font-size:25px;font-weight:800;line-height:1.15}
+#taget{display:flex;flex-wrap:wrap;min-height:34px}
+#taget .brik{width:32px;height:32px}
+#skjolde{display:flex;gap:6px}
+#skjolde svg{width:40px;height:44px}
+#spilknapper{display:flex;flex-wrap:wrap;gap:10px}
+dialog{border:4px solid var(--blaek);border-radius:24px;background:var(--perg);color:inherit;padding:26px;max-width:min(92vw,620px);max-height:92dvh;overflow:auto;text-align:center}
+dialog::backdrop{background:#2b2a3a99}
+dialog h2{margin:4px 0 8px;font-size:36px;font-weight:900}
+dialog p{margin:0 0 18px;font-size:22px}
+dialog .portraet{width:150px;height:150px;margin:0 auto}
+.raekke{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.vaelg{width:110px;height:110px;padding:8px;border:3px solid var(--blaek);border-bottom-width:7px;border-radius:16px;background:var(--moerk)}
+.saetkort{padding:12px 16px;border:4px solid var(--blaek);border-radius:16px;background:#fff8e6}
+.saetkort[aria-pressed=true]{background:var(--guld)}
+.saetkort div{display:grid;grid-template-columns:repeat(6,38px);margin-bottom:6px;background:var(--moerk);border-radius:8px;padding:5px}
+.saetkort .brik{width:38px;height:38px}
+.lille{margin-top:22px;border:0;background:none;text-decoration:underline;font-size:16px;min-height:44px}
+.konfetti{position:fixed;top:-20px;width:12px;height:18px;z-index:99;pointer-events:none;animation:fald 2.6s linear forwards}
+@keyframes fald{to{transform:translateY(110vh) rotate(700deg)}}
+@media (orientation:portrait){
+  #spil{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;justify-items:center;gap:18px}
+  #braet{--b:min(calc(100vw - 32px),calc(100dvh - 330px))}
+  #spil aside{width:100%;max-width:720px}
+  #modstander .brik{width:72px;height:72px}
+}
+@media (prefers-reduced-motion:reduce){*,.borg.nu .ring{animation:none!important;transition:none!important}}

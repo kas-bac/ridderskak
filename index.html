@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ridderskak</title>
+<meta name="description" content="Skak for børn med riddere og drager">
+<meta name="theme-color" content="#bfe3e6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ridderskak">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="ikoner/ikon-180.png">
+<link rel="icon" href="ikoner/ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<main id="kort" class="skaerm">
+  <header><h1>Ridderskak</h1><button id="lyd" class="rund"></button></header>
+  <div id="land"></div>
+  <nav>
+    <button class="knap roed" id="tilOpgaver">Opgaver</button>
+    <button class="knap" id="tilTo">To spillere</button>
+    <button class="knap" id="tilSaet">Brikker</button>
+  </nav>
+</main>
+<main id="spil" class="skaerm" hidden>
+  <div id="braet" aria-label="Skakbræt"></div>
+  <aside>
+    <div id="modstander"></div>
+    <div class="besked"><p id="status" aria-live="polite"></p><button id="laes" class="rund" aria-label="Læs højt"></button></div>
+    <div id="taget"></div>
+    <div id="skjolde"></div>
+    <div id="spilknapper"></div>
+  </aside>
+</main>
+<dialog id="boks"></dialog>
+<script src="motor.js"></script>
+<script src="opgaver.js"></script>
+<script src="saet/liste.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
